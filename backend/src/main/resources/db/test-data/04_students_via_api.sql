@@ -1,0 +1,38 @@
+-- Student Data Creation via API
+-- 
+-- IMPORTANT: Students should NOT be created via direct SQL inserts
+-- because they require:
+-- 1. User account creation with password hashing
+-- 2. Student ID generation (STU-XXXXXX format)
+-- 3. Admission number generation
+-- 4. StudentProgression creation
+-- 5. StudentStatusHistory creation
+--
+-- Instead, use the API endpoint: POST /api/students/register
+--
+-- See SAMPLE_DATA_GUIDE.md for complete examples and cURL commands
+--
+-- Sample student registration data:
+--
+-- {
+--   "email": "john.doe@example.com",
+--   "firstName": "John",
+--   "middleName": "William",
+--   "lastName": "Doe",
+--   "phoneNumber": "+231 777 123 456",
+--   "dateOfBirth": "2008-05-15",
+--   "gender": "MALE",
+--   "nationality": "Liberia",
+--   "address": "123 Monrovia Street, Paynesville, Liberia",
+--   "medicalSummary": "No known allergies or medical conditions",
+--   "admissionDate": "2024-09-01",
+--   "previousSchool": "St. Mary's Catholic School",
+--   "departmentId": "550e8400-e29b-41d4-a716-446655440010",
+--   "classId": "550e8400-e29b-41d4-a716-446655440100",
+--   "academicYearId": "550e8400-e29b-41d4-a716-446655440001"
+-- }
+--
+-- Use the UUIDs from the previous scripts:
+-- Academic Year 2024-2025: 550e8400-e29b-41d4-a716-446655440001
+-- Science Department: 550e8400-e29b-41d4-a716-446655440010
+-- Grade 10 Science: 550e8400-e29b-41d4-a716-446655440100

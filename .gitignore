@@ -1,0 +1,53 @@
+# SICMSS Project .gitignore
+# Salvation In Christ Mission School System
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Backend
+backend/target/
+backend/*.jar
+backend/*.jar.original
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+backend/logs/
+backend/*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.production.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.eslintcache
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Documentation drafts (keep final versions)
+*_DRAFT.md
+*_DRAFT_*.md
+
+# Build artifacts
+*.class
+*.war
+*.ear

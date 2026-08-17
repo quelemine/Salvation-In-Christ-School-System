@@ -1,0 +1,56 @@
+// This is the Prisma schema configuration for SICMSS
+// Provider: MySQL 8.0
+// Database: sicmss_db
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Example model structure (full schema will be implemented during development)
+model User {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  username          String?   @unique
+  passwordHash      String
+  firstName         String
+  lastName          String
+  phoneNumber       String?
+  profileImage      String?
+  role              UserRole
+  status            UserStatus @default(ACTIVE)
+  emailVerified     Boolean   @default(false)
+  lastLoginAt       DateTime?
+  passwordChangedAt  DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  deletedAt         DateTime?
+
+  @@index([email])
+  @@index([role])
+  @@index([status])
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  SCHOOL_ADMIN
+  PRINCIPAL
+  VICE_PRINCIPAL
+  TEACHER
+  ACCOUNTANT
+  LIBRARIAN
+  TRANSPORT_MANAGER
+  PARENT
+  STUDENT
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  DELETED
+}
